@@ -54,8 +54,10 @@ test("CRC32 PKZIP STORE + Merkle-41 + ESP32 LoRa sketch", () => {
   assert.ok(ino.includes(m.rootHex));
 });
 
-test("Repo parity: src/wat-wasm-bridge.js matches docs/wat-wasm-bridge.js", () => {
+test("Repo parity: src/wat-wasm-bridge.js matches docs/wat-wasm-bridge.js", (t) => {
+  const docsPath = path.join(ROOT, "docs", "wat-wasm-bridge.js");
+  if (!fs.existsSync(docsPath)) { t.skip("docs/ not included in published npm tarball"); return; }
   const src = fs.readFileSync(path.join(ROOT, "src", "wat-wasm-bridge.js"), "utf8");
-  const docs = fs.readFileSync(path.join(ROOT, "docs", "wat-wasm-bridge.js"), "utf8");
+  const docs = fs.readFileSync(docsPath, "utf8");
   assert.equal(docs, src);
 });
