@@ -1,0 +1,47 @@
+{
+  "name": "@eyeoverthink/wat-wasm-bridge",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency WAT-to-WASM assembler (proper per-function local scoping), real WASM-to-WAT disassembler, CRC32 STORE PKZIP builder, FNV-1a 64 Merkle-41 prover, and ESP32 LoRa telemetry sketch emitter.",
+  "license": "Apache-2.0",
+  "main": "./src/wat-wasm-bridge.js",
+  "types": "./src/wat-wasm-bridge.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/wat-wasm-bridge.d.ts",
+      "import": "./src/wat-wasm-bridge.js"
+    }
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "wat",
+    "wasm",
+    "webassembly",
+    "disassembler",
+    "pkzip",
+    "crc32",
+    "merkle",
+    "zero-dependency"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eyeoverthink/wat-wasm-bridge.git"
+  },
+  "homepage": "https://eyeoverthink.github.io/wat-wasm-bridge/",
+  "bugs": {
+    "url": "https://github.com/eyeoverthink/wat-wasm-bridge/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/core.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

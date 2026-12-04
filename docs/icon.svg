@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#05080d" stroke="#38bdf8" stroke-width="2"/>
+  <text x="32" y="27" text-anchor="middle" fill="#00ff88" font-family="monospace" font-size="13" font-weight="bold">WAT</text>
+  <text x="32" y="45" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">WASM</text>
+</svg>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAT-WASM Bridge — Multi-Function Assembler, Real Disassembler, PKZIP &amp; LoRa</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #05080d; --panel: #09121a; --panel-alt: #0e1b26; --border: #1a374a;
+      --accent: #00ff88; --cyan: #38bdf8; --text: #e4f3ff; --muted: #82a4bd;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 14px; line-height: 1.5; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 48px; }
+    header { border: 1px solid var(--border); background: var(--panel); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #fff; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-family: var(--mono); cursor: pointer; }
+    .tab-btn[aria-selected="true"] { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+    .panel { display: none; border: 1px solid var(--border); background: var(--panel); border-radius: 12px; padding: 20px; }
+    .panel.active { display: block; }
+    .card { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+    textarea { width: 100%; min-height: 220px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: var(--mono); font-size: 13px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn { background: rgba(0, 255, 136, 0.14); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 8px 14px; font-family: var(--mono); font-weight: 700; cursor: pointer; }
+    .btn.secondary { background: var(--bg); color: var(--cyan); border-color: var(--cyan); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+    .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .kpi .k { font-size: 11px; color: var(--muted); }
+    .kpi .v { font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; word-break: break-all; }
+    pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12px; overflow-x: auto; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="color:var(--cyan);font-size:12px">@eyeoverthink/wat-wasm-bridge v1.0.0</div>
+      <h1>WAT-WASM Bridge &amp; V3 Vault Studio</h1>
+      <p class="subtitle">Multi-Function WAT→WASM Assembler (Per-Function Local Scoping) • Real WASM→WAT Disassembler • CRC32 PKZIP • Merkle-41 • ESP32 LoRa</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn" role="tab" id="tab-btn-wat" aria-selected="true" data-tab="wat">I. WAT ↔ WASM Bridge</button>
+      <button class="tab-btn" role="tab" id="tab-btn-zip" aria-selected="false" data-tab="zip">II. PKZIP Vault &amp; Merkle-41</button>
+      <button class="tab-btn" role="tab" id="tab-btn-lora" aria-selected="false" data-tab="lora">III. ESP32 LoRa Sketch</button>
+    </nav>
+
+    <section id="panel-wat" class="panel active" role="tabpanel">
+      <div class="card">
+        <textarea id="wat-input"></textarea>
+        <div class="row">
+          <button class="btn" id="compile-wat-btn" type="button">Compile WAT → WASM &amp; Run</button>
+          <button class="btn secondary" id="disasm-wasm-btn" type="button">Disassemble WASM → WAT</button>
+          <button class="btn secondary" id="download-wasm-btn" type="button">Download module.wasm</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k">WebAssembly.validate</div><div class="v" id="wat-valid">—</div></div>
+          <div class="kpi"><div class="k">WASM Size</div><div class="v" id="wat-bytes">—</div></div>
+          <div class="kpi"><div class="k">add(20, 22)</div><div class="v" id="wat-add">—</div></div>
+          <div class="kpi"><div class="k">mul_xor(6, 7)</div><div class="v" id="wat-mulxor">—</div></div>
+        </div>
+        <pre id="disasm-out"></pre>
+      </div>
+    </section>
+
+    <section id="panel-zip" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="row" style="margin-top:0">
+          <button class="btn" id="build-zip-btn" type="button">Build PKZIP Vault + Merkle-41</button>
+          <button class="btn secondary" id="download-zip-btn" type="button">Download fraymus_v3.zip</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k">ZIP Magic</div><div class="v" id="zip-magic">PK\x03\x04</div></div>
+          <div class="kpi"><div class="k">Archive Size</div><div class="v" id="zip-bytes">—</div></div>
+          <div class="kpi"><div class="k">Merkle-41 Root</div><div class="v" id="zip-merkle">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-lora" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="row" style="margin-top:0">
+          <button class="btn" id="gen-lora-btn" type="button">Generate ESP32 LoRa Sketch</button>
+        </div>
+        <pre id="lora-out"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import {
+      DEFAULT_MULTI_FUNC_WAT,
+      assembleWatToWasm,
+      disassembleWasmToWat,
+      buildZipStore,
+      merkle41Fnv1a64,
+      generateEsp32LoraSketch
+    } from "./wat-wasm-bridge.js";
+
+    let currentWasm = new Uint8Array(0);
+    let currentZip = new Uint8Array(0);
+    let currentMerkle = "0x0";
+    document.getElementById("wat-input").value = DEFAULT_MULTI_FUNC_WAT;
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = {
+      wat: document.getElementById("panel-wat"),
+      zip: document.getElementById("panel-zip"),
+      lora: document.getElementById("panel-lora")
+    };
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle("active", k === target));
+      });
+    });
+
+    function triggerDownload(name, data) {
+      const url = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function compileWat() {
+      currentWasm = assembleWatToWasm(document.getElementById("wat-input").value);
+      const valid = WebAssembly.validate(currentWasm);
+      const { instance } = await WebAssembly.instantiate(currentWasm);
+      document.getElementById("wat-valid").textContent = String(valid);
+      document.getElementById("wat-bytes").textContent = `${currentWasm.length} B`;
+      document.getElementById("wat-add").textContent = typeof instance.exports.add === "function" ? String(instance.exports.add(20, 22)) : "N/A";
+      document.getElementById("wat-mulxor").textContent = typeof instance.exports.mul_xor === "function" ? String(instance.exports.mul_xor(6, 7)) : "N/A";
+    }
+
+    function disasmWasm() {
+      if (currentWasm.length === 0) currentWasm = assembleWatToWasm(document.getElementById("wat-input").value);
+      document.getElementById("disasm-out").textContent = disassembleWasmToWat(currentWasm);
+    }
+
+    function buildZip() {
+      const wat = document.getElementById("wat-input").value;
+      const lora = generateEsp32LoraSketch({ merkleRoot: currentMerkle });
+      currentZip = buildZipStore([
+        { name: "module.wat", data: wat },
+        { name: "module.wasm", data: currentWasm },
+        { name: "fraymus_lora.ino", data: lora }
+      ]);
+      const m = merkle41Fnv1a64(currentZip);
+      currentMerkle = m.rootHex;
+      document.getElementById("zip-bytes").textContent = `${currentZip.length} B`;
+      document.getElementById("zip-merkle").textContent = m.rootHex;
+    }
+
+    function genLora() {
+      document.getElementById("lora-out").textContent = generateEsp32LoraSketch({ merkleRoot: currentMerkle });
+    }
+
+    document.getElementById("compile-wat-btn").addEventListener("click", compileWat);
+    document.getElementById("disasm-wasm-btn").addEventListener("click", disasmWasm);
+    document.getElementById("download-wasm-btn").addEventListener("click", () => triggerDownload("module.wasm", currentWasm));
+    document.getElementById("build-zip-btn").addEventListener("click", buildZip);
+    document.getElementById("download-zip-btn").addEventListener("click", () => triggerDownload("fraymus_v3.zip", currentZip));
+    document.getElementById("gen-lora-btn").addEventListener("click", genLora);
+
+    await compileWat();
+    disasmWasm();
+    buildZip();
+    genLora();
+  </script>
+</body>
+</html>
