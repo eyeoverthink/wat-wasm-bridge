@@ -1,6 +1,6 @@
 {
   "name": "@eyeoverthink/wat-wasm-bridge",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
   "description": "Zero-dependency WAT-to-WASM assembler (proper per-function local scoping), real WASM-to-WAT disassembler, CRC32 STORE PKZIP builder, FNV-1a 64 Merkle-41 prover, and ESP32 LoRa telemetry sketch emitter.",
   "license": "Apache-2.0",
