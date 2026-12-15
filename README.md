@@ -2,6 +2,15 @@
 
 Zero-dependency **WAT-to-WASM assembler** (with per-function local scoping), **real WASM-to-WAT disassembler** (round-tripping `WAT -> WASM -> WAT -> WASM`), **CRC32 PKZIP STORE builder**, **FNV-1a 64 Merkle-41 prover**, and **ESP32 LoRa sketch generator**.
 
+<!-- status-2026-12-14:start -->
+## Current status (Dec 14, 2026)
+
+- **What it is:** A zero-dependency WAT-to-WASM assembler with a real WASM-to-WAT disassembler, CRC32 PKZIP builder, and ESP32 LoRa sketch emitter.
+- **Live / maintained:** Live and maintained: https://eyeoverthink.github.io/wat-wasm-bridge/
+- **Just merged:** #1, faithful disassembly, WAT string escapes and a safe ESP32 sketch (version 1.1.0, not published to npm).
+- **Open PRs pending:** None.
+<!-- status-2026-12-14:end -->
+
 **Live Studio:** https://eyeoverthink.github.io/wat-wasm-bridge/
 
 ```bash
