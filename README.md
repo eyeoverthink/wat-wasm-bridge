@@ -1,3 +1,7 @@
+<!-- status-badge:start -->
+[![Status: Maintained](https://img.shields.io/badge/status-Maintained-blue)](#current-status-dec-14-2026) [![ci.yml](https://github.com/eyeoverthink/wat-wasm-bridge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eyeoverthink/wat-wasm-bridge/actions/workflows/ci.yml)
+<!-- status-badge:end -->
+
 # `@eyeoverthink/wat-wasm-bridge`
 
 Zero-dependency **WAT-to-WASM assembler** (with per-function local scoping), **real WASM-to-WAT disassembler** (round-tripping `WAT -> WASM -> WAT -> WASM`), **CRC32 PKZIP STORE builder**, **FNV-1a 64 Merkle-41 prover**, and **ESP32 LoRa sketch generator**.
